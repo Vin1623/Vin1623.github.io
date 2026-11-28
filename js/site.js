@@ -8,9 +8,8 @@ window.SITE = {
   email: "vincent.tan@stonybrook.edu",
   linkedin: "https://www.linkedin.com/in/vincent-tan-2006ny/",
   github: "https://github.com/Vin1623",
-  // Put your PDF at assets/Vincent_Tan_Resume.pdf, then set this to that path.
-  // Remove phone number / home address from the public copy.
-  resume: null,
+  // Public copy: keep phone number / home address out of this PDF.
+  resume: "assets/Vincent_Tan_Resume.pdf",
   skills: {
     "PCB Design": ["Altium Designer", "Multi-layer stackups (2/4-layer)", "Controlled impedance", "DFM, ERC/DRC"],
     "Power & Analog": ["Buck converters", "Multi-rail power architecture", "Gate drivers / half-bridges", "Current sensing"],
