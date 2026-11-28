@@ -4,8 +4,8 @@ window.SITE = {
   tagline: "Electrical Engineering student · PCB design, power & embedded hardware",
   school: "B.E. Electrical Engineering, Stony Brook University · Expected May 2028",
   about:
-    "I design multi-layer PCBs in Altium, from personal motor-control boards to system-level power and CAN architecture for Stony Brook’s robotics teams. I care most about the parts that decide whether a board works on the bench: stackup, grounding, return paths, and debugging what went wrong. Looking for Summer 2027 hardware internships.",
-  email: "vincent.tan@stonybrook.edu",
+    "I design multi-layer PCBs in Altium, from motor-control boards to system-level power and CAN architecture for Stony Brook’s robotics teams. I care most about the parts that decide whether a board works on the bench: stackup, grounding, return paths, and debugging what went wrong. Looking for Summer 2027 hardware internships.",
+  email: "vincenttan1623@gmail.com",
   linkedin: "https://www.linkedin.com/in/vincent-tan-2006ny/",
   github: "https://github.com/Vin1623",
   // Public copy: keep phone number / home address out of this PDF.
