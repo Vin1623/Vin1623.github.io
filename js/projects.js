@@ -74,7 +74,7 @@ window.PROJECTS = [
       ["Power Distribution & Protection", "3.3 V and 5 V regulation, Schottky-diode reverse-current protection, and a 100 µF bulk capacitor to hold the supply up during motor current transients."],
       ["Battery Monitoring", "A resistive voltage divider into the RP2040 ADC (GP28) lets the firmware track battery voltage during runs."],
       ["Peripheral Integration", "Routed a Bluetooth module, ToF sensors, and an IMU, giving the robot a wireless data link during development and testing."],
-      ["Bring-up & Rework", "Diagnosed a motor-drive failure (driver inputs present, outputs dead) with a multimeter, then reworked the driver with hot-air reflow and 30 AWG bodge wires to correct an inverter footprint error, restoring motor operation."],
+      ["Bring-up & Rework", "Diagnosed a burnt-out motor driver (inputs present, outputs dead) with a digital multimeter and replaced it using hot-air rework, re-soldering 30 AWG bodge wires from an earlier inverter-footprint fix to restore motor operation."],
     ],
     cover: null,
     schematic: null,
