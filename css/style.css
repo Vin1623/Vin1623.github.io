@@ -75,6 +75,7 @@ h4 { margin: 0 0 6px; }
 .card-body { padding: 16px 18px 18px; display: flex; flex-direction: column; flex: 1; }
 .card-body p { margin: 0 0 12px; color: #c6d0cb; font-size: .95rem; }
 .card-body .small { margin-bottom: 0; }
+.badge { display: inline-block; margin-left: 6px; padding: 0 8px; border-radius: 999px; color: var(--accent); border: 1px solid var(--accent); font-size: .72rem; }
 .role { margin-top: auto !important; font-size: .78rem !important; color: var(--muted) !important; padding-top: 6px; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
 .tags span { font: 500 .74rem "IBM Plex Mono", monospace; padding: 3px 8px; border-radius: 4px; background: rgba(63,174,122,.12); color: #8fd6b1; border: 1px solid rgba(63,174,122,.25); }

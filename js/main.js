@@ -44,7 +44,7 @@
       <a class="card" href="project.html?p=${p.id}">
         <div class="card-media">${p.cover ? `<img src="${asset(p, p.cover)}" alt="${esc(p.title)}" loading="lazy">` : boardSVG(p.tools[0])}</div>
         <div class="card-body">
-          <p class="mono muted small">${esc(p.date)}</p>
+          <p class="mono muted small">${esc(p.date)}${p.badge ? ` <span class="badge">${esc(p.badge)}</span>` : ""}</p>
           <h3>${esc(p.title)}</h3>
           <p>${esc(p.short)}</p>
           <div class="tags">${p.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>
