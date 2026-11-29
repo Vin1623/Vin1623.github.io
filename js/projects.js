@@ -70,7 +70,7 @@ window.PROJECTS = [
     status: "Assembled and reworked",
     tags: ["Mixed-signal", "4-layer", "Debugging", "Robotics"],
     overview:
-      "Co-designed the 4-layer mixed-signal main board for an autonomous maze-solving robot. I led the initial schematic, board outline, and stackup; a senior teammate refined placement and routing and made the original bodge-wire fix for an inverter-footprint error. I later led the troubleshooting when a motor driver burned out, replacing it and re-soldering the bodge wires. The board fits motor drivers and ToF/IMU sensors within the chassis size limit.",
+      "Co-designed the 4-layer mixed-signal main board for an autonomous maze-solving robot. I led the initial schematic, board outline, and stackup; a senior teammate refined placement and routing, and I added some fixes afterwards. The teammate also made the original bodge-wire fix for an inverter-footprint error. I later led the troubleshooting when a motor driver burned out, replacing it and re-soldering the bodge wires. The board fits motor drivers and ToF/IMU sensors within the chassis size limit.",
     highlights: [
       ["Stackup & Noise Control", "Chose a Signal-Ground-Power-Signal stackup so each signal layer sits next to a solid reference plane, reducing coupling between the motor drivers and the ToF and IMU sensors."],
       ["Power Distribution & Protection", "3.3 V and 5 V regulation, Schottky-diode reverse-current protection, and a 100 µF bulk capacitor to hold the supply up during motor current transients."],
@@ -95,12 +95,12 @@ window.PROJECTS = [
     status: "Rev C designed · validation pending",
     tags: ["Motor control", "Thermal", "Debugging", "Rev C"],
     overview:
-      "Lead designer of the driver board for the float’s buoyancy engine, which moved from peristaltic pumps to high-torque stepper motors. After diagnosing sensor noise on the 2-layer Rev B, I redesigned it as a 4-layer board (Rev C).",
+      "Lead designer of the driver board for the float’s buoyancy engine, which moved from peristaltic pumps to a high-torque stepper motor. After diagnosing sensor noise on the 2-layer Rev B, I redesigned it as a 4-layer board (Rev C).",
     highlights: [
-      ["Motor Control", "DRV8825 drivers run high-torque stepper motors for fine buoyancy adjustment."],
+      ["Motor Control", "A DRV8825 driver runs a high-torque stepper motor for fine buoyancy adjustment."],
       ["Thermal Management", "Copper pours and thermal vias spread heat from 12 V driver operation inside the sealed enclosure."],
-      ["Limit-Switch Inputs", "Pull-up resistor circuits on interrupt-capable ESP32 inputs let the firmware detect the home position of each stepper."],
-      ["Noise Debugging & Rev C", "Traced corrupted depth-sensor readings on Rev B to stepper-motor noise by comparing USB-powered and battery-powered operation with the steppers running. I designed a 4-layer Signal-Ground-Ground-Signal Rev C to address it, separating the motor-side and depth-sensor I²C paths. Validation of Rev C is pending."],
+      ["Limit-Switch Inputs", "A pull-up resistor circuit on an interrupt-capable ESP32 input lets the firmware detect the stepper’s home position."],
+      ["Noise Debugging & Rev C", "Traced corrupted depth-sensor readings on Rev B to stepper-motor noise by comparing USB-powered and battery-powered operation with the stepper running. I designed a 4-layer Signal-Ground-Ground-Signal Rev C to address it, separating the motor-side and depth-sensor I²C paths. Validation of Rev C is pending."],
     ],
     cover: "Float_3D_View.png",
     schematic: "Float_Schem.pdf",
