@@ -70,7 +70,7 @@ window.PROJECTS = [
     status: "Assembled and reworked",
     tags: ["Mixed-signal", "4-layer", "Debugging", "Robotics"],
     overview:
-      "Co-designed the 4-layer mixed-signal main board for an autonomous maze-solving robot. I led the initial schematic, board outline, and stackup; a senior teammate refined placement and routing, and I added some fixes afterwards. The teammate also made the original bodge-wire fix for an inverter-footprint error. I later led the troubleshooting when a motor driver burned out, replacing it and re-soldering the bodge wires. The board fits motor drivers and ToF/IMU sensors within the chassis size limit.",
+      "Co-designed the 4-layer mixed-signal main board for an autonomous maze-solving robot. I led the initial schematic, board outline, stackup, and routing; a senior teammate later optimized the routing and made the original bodge-wire fix for an inverter-footprint error. I later led the troubleshooting when a motor driver burned out, replacing it and re-soldering the bodge wires. The board fits motor drivers and ToF/IMU sensors within the chassis size limit.",
     highlights: [
       ["Stackup & Noise Control", "Chose a Signal-Ground-Power-Signal stackup so each signal layer sits next to a solid reference plane, reducing coupling between the motor drivers and the ToF and IMU sensors."],
       ["Power Distribution & Protection", "3.3 V and 5 V regulation, Schottky-diode reverse-current protection, and a 100 µF bulk capacitor to hold the supply up during motor current transients."],
