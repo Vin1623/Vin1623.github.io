@@ -7,6 +7,7 @@
 //    model:     3D board as .glb                     (e.g. "board.glb")
 //    layout:    optional PCB layout PDF/SVG/PNG      (e.g. "pcb.pdf"); omit to hide the section
 //    photos:    list of real-board photos            (e.g. ["front.jpg"] or [{ file: "front.jpg", caption: "..." }])
+//    badge:     optional label on the home-page card  (e.g. "In progress")
 //  Leave a field as null / [] until the file exists — the page shows a
 //  placeholder instead of a broken link.
 // ============================================================
@@ -44,7 +45,8 @@ window.PROJECTS = [
     role: "Electrical Team Lead",
     tools: ["Altium Designer", "CAN"],
     date: "June 2026 – Present",
-    status: "In progress",
+    status: "Work in progress · design ongoing",
+    badge: "In progress",
     tags: ["System architecture", "CAN", "Power distribution", "Leadership"],
     overview:
       "Lead the rover’s electrical system across the power, logic, motor/sensor, and battery/wiring subteams (20+ students), owning system architecture, interface definitions, and PCB design reviews.",
@@ -123,10 +125,12 @@ window.PROJECTS = [
       ["Noise Control", "Placed components and routed vias to keep the magnetic sensor lines short and away from noise sources."],
       ["Mechanical Fit", "M1 mounting holes let the sensor mount directly beside the wheel assembly without increasing the robot’s width."],
     ],
-    cover: null,
-    schematic: null,
-    model: null,
-    photos: [],
+    cover: "mm_encoder_cover.png",
+    schematic: "encoder_schem.pdf",
+    model: "board.glb",
+    modelOrientation: "0deg -90deg 0deg", // STEP is Z-up; pitch -90° lays the board flat (glTF is Y-up)
+    layout: "encoder_pcb_layers.pdf",
+    photos: [{ file: "MMENCODER_SOLDERED.jpg", caption: "Microsoldering: the AS5048A magnetic sensor IC (14-pin TSSOP) soldered onto the encoder board." }],
   },
   {
     id: "buck-12v5v",
@@ -143,9 +147,11 @@ window.PROJECTS = [
       ["Design Synthesis", "Generated the buck topology and bill of materials in TI WEBENCH Power Designer from the input and output requirements."],
       ["PCB Layout", "Laid out the 2-layer board in Altium Designer, placing components and routing traces to follow the reference design’s layout guidance."],
     ],
-    cover: null,
-    schematic: null,
-    model: null,
+    cover: "buck_cover_16x9.png",
+    schematic: "buck_schem.pdf",
+    model: "board.glb",
+    modelOrientation: "0deg -90deg 0deg", // STEP is Z-up; pitch -90° lays the board flat (glTF is Y-up)
+    layout: "buck_pcb_layers.pdf",
     photos: [],
   },
 ];
