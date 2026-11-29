@@ -108,6 +108,7 @@ model-viewer { width: 100%; aspect-ratio: 4 / 3; height: auto; background: radia
 .schematic { width: 100%; aspect-ratio: 4 / 3; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
 .schematic-img { width: 100%; border-radius: var(--radius); background: #fff; border: 1px solid var(--line); }
 .photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.photos figure { margin: 0; }
 .photos img { width: 100%; border-radius: var(--radius); border: 1px solid var(--line); }
 .highlights { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
 .hl { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--radius); padding: 16px 18px; }

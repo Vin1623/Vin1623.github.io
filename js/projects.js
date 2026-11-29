@@ -6,7 +6,7 @@
 //    schematic: PDF, SVG or PNG exported from Altium (e.g. "schematic.pdf")
 //    model:     3D board as .glb                     (e.g. "board.glb")
 //    layout:    optional PCB layout PDF/SVG/PNG      (e.g. "pcb.pdf"); omit to hide the section
-//    photos:    list of real-board photos            (e.g. ["front.jpg"])
+//    photos:    list of real-board photos            (e.g. ["front.jpg"] or [{ file: "front.jpg", caption: "..." }])
 //  Leave a field as null / [] until the file exists — the page shows a
 //  placeholder instead of a broken link.
 // ============================================================
@@ -68,39 +68,43 @@ window.PROJECTS = [
     status: "Assembled and reworked",
     tags: ["Mixed-signal", "4-layer", "Debugging", "Robotics"],
     overview:
-      "Co-designed the 4-layer mixed-signal main board for an autonomous maze-solving robot. I led the initial schematic, board outline, and stackup; a senior teammate mentored placement and routing; after assembly I led troubleshooting and rework. The board fits motor drivers and ToF/IMU sensors within the chassis size limit.",
+      "Co-designed the 4-layer mixed-signal main board for an autonomous maze-solving robot. I led the initial schematic, board outline, and stackup; a senior teammate refined placement and routing and made the original bodge-wire fix for an inverter-footprint error. I later led the troubleshooting when a motor driver burned out, replacing it and re-soldering the bodge wires. The board fits motor drivers and ToF/IMU sensors within the chassis size limit.",
     highlights: [
       ["Stackup & Noise Control", "Chose a Signal-Ground-Power-Signal stackup so each signal layer sits next to a solid reference plane, reducing coupling between the motor drivers and the ToF and IMU sensors."],
       ["Power Distribution & Protection", "3.3 V and 5 V regulation, Schottky-diode reverse-current protection, and a 100 µF bulk capacitor to hold the supply up during motor current transients."],
       ["Battery Monitoring", "A resistive voltage divider into the RP2040 ADC (GP28) lets the firmware track battery voltage during runs."],
       ["Peripheral Integration", "Routed a Bluetooth module, ToF sensors, and an IMU, giving the robot a wireless data link during development and testing."],
-      ["Bring-up & Rework", "Diagnosed a burnt-out motor driver (inputs present, outputs dead) with a digital multimeter and replaced it using hot-air rework, re-soldering 30 AWG bodge wires from an earlier inverter-footprint fix to restore motor operation."],
+      ["Bring-up & Rework", "Diagnosed a burnt-out motor driver (inputs present, outputs dead) with a digital multimeter and replaced it using hot-air rework, re-soldering the 30 AWG bodge wires from a senior teammate's earlier inverter-footprint fix to restore motor operation."],
     ],
-    cover: null,
-    schematic: null,
-    model: null,
-    photos: [],
+    cover: "MM_PCB_3D.png",
+    schematic: "MM_Schem.pdf",
+    model: "board.glb",
+    modelOrientation: "0deg -90deg 0deg", // STEP is Z-up; pitch -90° lays the board flat (glTF is Y-up)
+    layout: "MM_PCB_2D_LAYERS.pdf",
+    photos: [{ file: "rework.jpg", caption: "Bodge wires re-soldered after replacing the burnt-out motor driver." }],
   },
   {
     id: "mate-float",
     title: "Float Subsystem PCB (MATE ROV)",
-    short: "Stepper-driven buoyancy-engine board — noise debugging led to a 4-layer Rev 2.",
+    short: "Stepper-driven buoyancy-engine board — noise debugging led to a 4-layer Rev C.",
     role: "Float PCB Subsystems Lead",
     tools: ["Altium Designer", "ESP32", "DRV8825"],
     date: "Fall 2025 – Spring 2026",
-    status: "Rev 2 designed · not yet tested",
-    tags: ["Motor control", "Thermal", "Debugging", "Rev 2"],
+    status: "Rev C designed · validation pending",
+    tags: ["Motor control", "Thermal", "Debugging", "Rev C"],
     overview:
-      "Lead designer of the driver board for the float’s buoyancy engine, which moved from peristaltic pumps to high-torque stepper motors. The first revision was a 2-layer board; after diagnosing sensor noise on it, I redesigned it as a 4-layer board.",
+      "Lead designer of the driver board for the float’s buoyancy engine, which moved from peristaltic pumps to high-torque stepper motors. After diagnosing sensor noise on the 2-layer Rev B, I redesigned it as a 4-layer board (Rev C).",
     highlights: [
       ["Motor Control", "DRV8825 drivers run high-torque stepper motors for fine buoyancy adjustment."],
       ["Thermal Management", "Copper pours and thermal vias spread heat from 12 V driver operation inside the sealed enclosure."],
       ["Limit-Switch Inputs", "Pull-up resistor circuits on interrupt-capable ESP32 inputs let the firmware detect the home position of each stepper."],
-      ["Noise Debugging & Rev 2", "Traced corrupted depth-sensor readings on the first board to stepper-motor noise by comparing USB-powered and battery-powered operation with the steppers running. The second revision moves to a 4-layer Signal-Ground-Ground-Signal stackup and separates the motor-side and depth-sensor I²C paths (not yet tested)."],
+      ["Noise Debugging & Rev C", "Traced corrupted depth-sensor readings on Rev B to stepper-motor noise by comparing USB-powered and battery-powered operation with the steppers running. I designed a 4-layer Signal-Ground-Ground-Signal Rev C to address it, separating the motor-side and depth-sensor I²C paths. Validation of Rev C is pending."],
     ],
-    cover: null,
-    schematic: null,
-    model: null,
+    cover: "Float_3D_View.png",
+    schematic: "Float_Schem.pdf",
+    model: "board.glb",
+    modelOrientation: "0deg -90deg 0deg", // STEP is Z-up; pitch -90° lays the board flat (glTF is Y-up)
+    layout: "Float_PCB_2D_LAYERS.pdf",
     photos: [],
   },
   {
