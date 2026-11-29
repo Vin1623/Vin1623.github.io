@@ -87,7 +87,11 @@
       : `<div class="placeholder">${boardSVG("3D board view coming soon")}</div>`;
 
     const photos = p.photos.length
-      ? `<div class="photos">${p.photos.map((f) => `<a href="${asset(p, f)}" target="_blank"><img src="${asset(p, f)}" alt="Board photo" loading="lazy"></a>`).join("")}</div>`
+      ? `<div class="photos">${p.photos.map((ph) => {
+          // A photo is a file name, or { file, caption }.
+          const { file, caption } = typeof ph === "string" ? { file: ph } : ph;
+          return `<figure><a href="${asset(p, file)}" target="_blank"><img src="${asset(p, file)}" alt="${esc(caption || "Board photo")}" loading="lazy"></a>${caption ? `<figcaption class="small muted">${esc(caption)}</figcaption>` : ""}</figure>`;
+        }).join("")}</div>`
       : "";
 
     const prev = P[(i - 1 + P.length) % P.length], next = P[(i + 1) % P.length];
