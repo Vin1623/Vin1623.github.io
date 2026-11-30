@@ -95,9 +95,9 @@ window.PROJECTS = [
     status: "Rev C designed · validation pending",
     tags: ["Motor control", "Thermal", "Debugging", "Rev C"],
     overview:
-      "Lead designer of the driver board for the float’s buoyancy engine, which moved from peristaltic pumps to a high-torque stepper motor. After diagnosing sensor noise on the 2-layer Rev B, I redesigned it as a 4-layer board (Rev C).",
+      "Lead designer of the driver board for the float’s buoyancy engine, which moved from peristaltic pumps to a stepper motor. After diagnosing sensor noise on the 2-layer Rev B, I redesigned it as a 4-layer board (Rev C).",
     highlights: [
-      ["Motor Control", "A DRV8825 driver runs a high-torque stepper motor for fine buoyancy adjustment."],
+      ["Motor Control", "A DRV8825 driver runs a stepper motor for fine buoyancy adjustment."],
       ["Thermal Management", "Copper pours and thermal vias spread heat from 12 V driver operation inside the sealed enclosure."],
       ["Limit-Switch Inputs", "A pull-up resistor circuit on an interrupt-capable ESP32 input lets the firmware detect the stepper’s home position."],
       ["Noise Debugging & Rev C", "Traced corrupted depth-sensor readings on Rev B to stepper-motor noise by comparing USB-powered and battery-powered operation with the stepper running. I designed a 4-layer Signal-Ground-Ground-Signal Rev C to address it, separating the motor-side and depth-sensor I²C paths. Validation of Rev C is pending."],
