@@ -107,7 +107,13 @@ window.PROJECTS = [
     model: "board.glb",
     modelOrientation: "0deg -90deg 0deg", // STEP is Z-up; pitch -90° lays the board flat (glTF is Y-up)
     layout: "Float_PCB_2D_LAYERS.pdf",
-    photos: [],
+    photos: [
+      { file: "revb_assembled.jpg", caption: "Rev B (2-layer) assembled with the ESP32 Feather mounted." },
+      { file: "revb_powered.jpg", caption: "Rev B powered from the NiMH pack through an inline fuse." },
+      { file: "revb_stepper_test.jpg", caption: "Rev B wired to the stepper motor." },
+      { file: "revb_microscope.jpg", caption: "Microscope inspection of the DRV8825 solder joints." },
+      { file: "revb_preheat_rework.jpg", caption: "Rev B on a preheater at the soldering bench." },
+    ],
   },
   {
     id: "mag-encoder",
